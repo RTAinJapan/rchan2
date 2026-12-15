@@ -1,8 +1,13 @@
 {
   "name": "rchan2",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "description": "",
-  "main": "index.js",
+  "main": "build/js/index.js",
+  "engines": {
+    "node": ">=26"
+  },
   "dependencies": {
     "@googleapis/sheets": "^18.3.0",
     "discord.js": "^14.28.1"
@@ -13,21 +18,20 @@
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2009",
-    "tslib": "^2.9.1",
     "tsx": "^4.23.16",
-    "typescript": "~7.0.2"
+    "typescript": "^7.0.2"
   },
   "scripts": {
     "start": "node build/js/index.js",
     "devstart": "dotenv -- tsx src/js/index.ts",
     "build": "tsc",
+    "watch": "tsc -w",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "docker:build": "docker buildx build . --platform linux/amd64,linux/arm64/v8 -t pasta04/rchan2:latest",
-    "docker:push": "docker buildx build . --platform linux/amd64,linux/arm64/v8 -t pasta04/rchan2:latest --push",
-    "docker:start": "docker-compose up -d",
+    "docker:build": "docker build -t ghcr.io/rtainjapan/rchan2:local .",
+    "docker:start": "docker compose up -d",
     "docker:bash": "docker exec -i -t rchan2 bash"
   },
   "license": "MIT"

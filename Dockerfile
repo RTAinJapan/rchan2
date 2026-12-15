@@ -3,13 +3,13 @@ FROM node:26-slim
 WORKDIR /usr/src/app
 
 # Node.js App
-ENV NODE_ENV development
+ENV NODE_ENV=development
 COPY package*.json ./
-RUN npm install
+RUN npm ci
 
 ## Bundle app source
 COPY . .
 RUN npm run build
 
 # Run app
-CMD [ "npm", "run", "start"]
+CMD [ "npm", "run", "start" ]

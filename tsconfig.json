@@ -1,21 +1,21 @@
 {
   "compilerOptions": {
     "outDir": "build",
-    "module": "node16",
-    "types": ["node"],
+    "rootDir": "src",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "target": "es2020",
+    "types": ["node"],
+    "typeRoots": ["src/types", "node_modules/@types"],
     "sourceMap": true,
     "allowJs": true,
-    "noImplicitAny": false,
-    "moduleResolution": "node16",
-    "rootDir": "src",
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true,
     "strict": true,
-    "importHelpers": false,
-    "typeRoots": ["src/types", "node_modules/@types"]
+    "noImplicitAny": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "importHelpers": false
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "build", "scripts", "acceptance-tests", "webpack", "jest", "src/setupTests.ts"]
+  "exclude": ["node_modules", "build"]
 }
