@@ -1,0 +1,16 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "[markdown]": {
+    "editor.formatOnSave": false
+  },
+  "files.eol": "\n",
+  "explorer.confirmDragAndDrop": false,
+  "git.enableSmartCommit": true,
+  "breadcrumbs.enabled": true,
+  "html.format.wrapLineLength": 0,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.preferences.quoteStyle": "single",
+  "window.zoomLevel": 0,
+  "terminal.integrated.scrollback": 20000
+}

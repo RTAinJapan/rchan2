@@ -1,6 +1,6 @@
 {
-  "name": "docker-playground - node",
-  "dockerComposeFile": "docker-compose.yml",
+  "name": "rchan2",
+  "dockerComposeFile": "compose.yaml",
   "service": "rchan2-dev",
   "workspaceFolder": "/workspace",
   // Configure tool-specific properties.
@@ -8,11 +8,11 @@
     // Configure properties specific to VS Code.
     "vscode": {
       // Add the IDs of extensions you want installed when the container is created.
-      "extensions": ["EditorConfig.EditorConfig", "oxc.oxc-vscode", "stylelint.vscode-stylelint", "ms-azuretools.vscode-docker", "eamodio.gitlens"]
+      "extensions": ["EditorConfig.EditorConfig", "oxc.oxc-vscode", "ms-azuretools.vscode-docker", "eamodio.gitlens"]
     }
   },
   // node_modulesをボリューム内のみに保存
-  "mounts": ["source=try-node-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"],
-  "postCreateCommand": "sudo chown vscode node_modules",
+  "mounts": ["source=rchan2-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"],
+  "postCreateCommand": "sudo chown vscode node_modules && npm ci",
   "remoteUser": "vscode"
 }
