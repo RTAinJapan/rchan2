@@ -4,35 +4,31 @@
   "description": "",
   "main": "index.js",
   "dependencies": {
-    "@googleapis/sheets": "^18.1.2",
+    "@googleapis/sheets": "^18.3.0",
     "discord.js": "^14.28.1"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "dotenv-cli": "^11.1.0",
-    "eslint": "^10.14.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.7",
-    "globals": "^17.14.0",
-    "prettier": "^3.9.10",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "tslib": "^2.9.1",
-    "tsx": "^4.23.15",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.1"
+    "tsx": "^4.23.16",
+    "typescript": "~7.0.2"
   },
   "scripts": {
     "start": "node build/js/index.js",
     "devstart": "dotenv -- tsx src/js/index.ts",
     "build": "tsc",
-    "lint": "eslint src/**/*.ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "docker:build": "docker buildx build . --platform linux/amd64,linux/arm64/v8 -t pasta04/rchan2:latest",
     "docker:push": "docker buildx build . --platform linux/amd64,linux/arm64/v8 -t pasta04/rchan2:latest --push",
     "docker:start": "docker-compose up -d",
     "docker:bash": "docker exec -i -t rchan2 bash"
   },
-  "license": "MIT",
-  "overrides": {
-    "minimatch": "^11.0.4"
-  }
+  "license": "MIT"
 }
