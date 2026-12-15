@@ -1,4 +1,4 @@
-import Discord, { ClientOptions, GatewayIntentBits } from 'discord.js';
+import Discord, { type ClientOptions, Events, GatewayIntentBits } from 'discord.js';
 import { sheets } from '@googleapis/sheets';
 
 let config: Config;
@@ -9,13 +9,13 @@ let config: Config;
  */
 const getConfig = (): Config => {
   const data: Config = {
-    guildId: process.env.DISCORD_GUILD_ID as string,
-    roleId: process.env.DISCORD_ROLE_ID as string,
-    discordToken: process.env.DISCORD_TOKEN as string,
-    sheetId: process.env.GOOGLE_SPREADSHEET_ID as string,
-    sheetTitle: process.env.GOOGLE_SPREADSHEET_SHEETNAME as string,
-    columnTitle: process.env.GOOGLE_SPREADSHEET_COLUMNNAME as string,
-    googleApiKey: process.env.GOOGLE_APIKEY as string,
+    guildId: process.env.DISCORD_GUILD_ID ?? '',
+    roleId: process.env.DISCORD_ROLE_ID ?? '',
+    discordToken: process.env.DISCORD_TOKEN ?? '',
+    sheetId: process.env.GOOGLE_SPREADSHEET_ID ?? '',
+    sheetTitle: process.env.GOOGLE_SPREADSHEET_SHEETNAME ?? '',
+    columnTitle: process.env.GOOGLE_SPREADSHEET_COLUMNNAME ?? '',
+    googleApiKey: process.env.GOOGLE_APIKEY ?? '',
     checkInterval: Number(process.env.CHECK_INTERVAL ?? 10 * 60 * 1000),
   };
 
@@ -60,23 +60,27 @@ const main = async () => {
     };
     /** DiscordのClientオブジェクト */
     const client = new Discord.Client(discordoptions);
-    await client.login(config.discordToken);
-    if (!client.user) throw new Error('ログインに失敗しました。');
 
     // 何か裏でいろいろしてるので準備完了を待つ
-    await (async () => {
-      return new Promise<void>((resolve, reject) => {
-        client.once('ready', () => {
-          console.log('Discord Ready!');
-          resolve();
-        });
+    // login完了前にイベントが発火しても取りこぼさないよう、login前にリスナーを登録しておく
+    const ready = new Promise<void>((resolve) => {
+      client.once(Events.ClientReady, () => {
+        console.log('Discord Ready!');
+        resolve();
       });
-    })();
+    });
+    await client.login(config.discordToken);
+    if (!client.user) throw new Error('ログインに失敗しました。');
+    await ready;
 
     // 定期実行
-    checkAndAddRole(client);
+    await checkAndAddRole(client);
     setInterval(() => {
-      checkAndAddRole(client);
+      // 一時的なエラーで常駐プロセスが落ちないよう、定期実行中のエラーはログ出力して次回に持ち越す
+      checkAndAddRole(client).catch((error: unknown) => {
+        console.error('定期実行でエラーが発生しました');
+        console.error(error);
+      });
     }, config.checkInterval);
   } catch (error) {
     console.error('何かエラーがあった');
@@ -158,7 +162,7 @@ const getSheetDiscordIds = async (): Promise<string[]> => {
 
   const labelledValues = sheetValues.map((sheet) => {
     if (!sheet.values) {
-      return;
+      return [];
     }
     const [labels, ...contents] = sheet.values;
     return contents.map((content) => Object.fromEntries(labels.map((label, i) => [label, content[i]])));
@@ -200,12 +204,10 @@ const filterDiscordMembers = (guildFullMembers: Discord.Collection<string, Disco
   // 操作対象として指定されているのにサーバにいない人をチェック
   const discordTags = guildFullMembers.map((mem) => mem.user.tag);
   for (const sheetDiscordId of sheetDiscordIds) {
-    if (!discordTags.includes(sheetDiscordId) && !discordTags.includes(`${sheetDiscordId.replace(/#0$/, '')}`)) console.log('いない：' + sheetDiscordId);
+    if (!discordTags.includes(sheetDiscordId) && !discordTags.includes(sheetDiscordId.replace(/#0$/, ''))) console.log('いない：' + sheetDiscordId);
   }
 
   return targetMember;
 };
 
-(() => {
-  main();
-})();
+void main();

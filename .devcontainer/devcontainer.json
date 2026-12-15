@@ -8,20 +8,11 @@
     // Configure properties specific to VS Code.
     "vscode": {
       // Add the IDs of extensions you want installed when the container is created.
-      "extensions": [
-        "EditorConfig.EditorConfig",
-        "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint",
-        "stylelint.vscode-stylelint",
-        "ms-azuretools.vscode-docker",
-        "eamodio.gitlens"
-      ]
+      "extensions": ["EditorConfig.EditorConfig", "oxc.oxc-vscode", "stylelint.vscode-stylelint", "ms-azuretools.vscode-docker", "eamodio.gitlens"]
     }
   },
   // node_modulesをボリューム内のみに保存
-  "mounts": [
-    "source=try-node-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"
-  ],
+  "mounts": ["source=try-node-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume"],
   "postCreateCommand": "sudo chown vscode node_modules",
   "remoteUser": "vscode"
 }
