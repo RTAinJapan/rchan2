@@ -1,4 +1,5 @@
-import Discord, { type ClientOptions, Events, GatewayIntentBits } from 'discord.js';
+import * as Discord from 'discord.js';
+import { type ClientOptions, Events, GatewayIntentBits } from 'discord.js';
 import { sheets } from '@googleapis/sheets';
 
 let config: Config;
